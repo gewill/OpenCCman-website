@@ -1,6 +1,6 @@
 ---
 name: OpenCCman website
-description: Manuscript paper under an editor's red pencil, proofreading Chinese in three languages.
+description: Manuscript paper under an editor's red pencil, proofreading Chinese in four languages.
 colors:
   paper: "#f7f9f6"
   sheet: "#ffffff"

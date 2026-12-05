@@ -106,6 +106,12 @@
   --f-text: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Noto Sans HK", system-ui, sans-serif;
 }
 
+:lang(ja) {
+  --f-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --f-hand: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-text: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+}
+
 :lang(en) {
   --f-text: -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
 }
@@ -256,7 +262,13 @@ code {
   color: var(--graphite);
   transition: background-color 0.18s var(--ease-out), color 0.18s;
 }
-.langs a:lang(en) { font: 600 12px/1 var(--f-latin); letter-spacing: 0.04em; }
+.langs a:lang(ja) {
+  --f-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --f-hand: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-text: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+}
+
+:lang(en) { font: 600 12px/1 var(--f-latin); letter-spacing: 0.04em; }
 .langs a:hover { background: var(--wash); color: var(--ink); }
 .langs a[aria-current="page"] { position: relative; background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
@@ -405,7 +417,13 @@ main { view-transition-name: sheet; display: block; padding-block-end: calc(var(
   color: var(--green);
   font: 400 15px/1 var(--f-hand);
 }
-.note-mark:lang(en) {
+.note-mark:lang(ja) {
+  --f-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --f-hand: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-text: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+}
+
+:lang(en) {
   inline-size: auto;
   block-size: 24px;
   padding-inline: 8px;

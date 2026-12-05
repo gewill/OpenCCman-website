@@ -1120,3 +1120,17 @@ VERTICAL = {
         "home_link": "Set a passage as a vertical card"
     }
 }
+
+# Keep each locale's authored copy together.
+import content_ja
+
+UI["ja"] = content_ja.UI
+HOME["ja"] = content_ja.HOME
+PROOF["ja"] = content_ja.PROOF
+SUPPORT["ja"] = content_ja.SUPPORT
+PRIVACY["ja"] = content_ja.PRIVACY
+CHANGELOG["ja"] = content_ja.CHANGELOG
+VERTICAL["ja"] = content_ja.VERTICAL
+LANG_CELLS.append(["ja", "日", "日本語"])
+NOT_FOUND["lines"].append(["ja", "ページが見つかりません。"])
+NOT_FOUND["links"].append(["ja", "/ja/", "日本語のホームへ"])

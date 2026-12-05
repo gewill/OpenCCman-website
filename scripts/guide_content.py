@@ -323,3 +323,9 @@ ARTICLES = {
         },
     },
 }
+
+import content_ja
+
+LOCALES["ja"] = content_ja.LOCALES
+for slug, translation in content_ja.ARTICLES.items():
+    ARTICLES[slug]["ja"] = translation

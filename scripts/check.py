@@ -57,35 +57,36 @@ for path in Path('site').rglob('*.html'):
  text=path.read_text(); Links(path).feed(text)
  assert '<title>' in text and 'name="viewport"' in text,path
  assert not re.search(r'<script(?![^>]*\ssrc=)[^>]*>',text),f'Inline script in {path} is blocked by the CSP'
-for lang in ['en','zh-Hans','zh-Hant']:
+for lang in ['en','zh-Hans','zh-Hant','ja']:
  text=Path(f'site/{lang}/privacy.html').read_text()
  assert 'RevenueCat' in text and 'Slack' in text
-for lang in ['en','zh-Hans','zh-Hant']:
+for lang in ['en','zh-Hans','zh-Hant','ja']:
  text=Path(f'site/{lang}/index.html').read_text()
- assert f'/assets/motion/openccman-2-{lang}.mp4' in text and 'autoplay' not in text,lang
- assert Path(f'site/assets/motion/openccman-2-{lang}.mp4').stat().st_size<25*1024*1024,lang
+ film_lang = "en" if lang == "ja" else lang
+ assert f'/assets/motion/openccman-2-{film_lang}.mp4' in text and 'autoplay' not in text,lang
+ assert Path(f'site/assets/motion/openccman-2-{film_lang}.mp4').stat().st_size<25*1024*1024,lang
  assert 'data-proof' in text and '/assets/specimens.js' in text,lang
  changelog=Path(f'site/{lang}/changelog.html').read_text()
- assert f'/assets/motion/openccman-2.2-{lang}.mp4' in changelog and 'autoplay' not in changelog,lang
- assert Path(f'site/assets/motion/openccman-2.2-{lang}.mp4').stat().st_size<25*1024*1024,lang
+ assert f'/assets/motion/openccman-2.2-{film_lang}.mp4' in changelog and 'autoplay' not in changelog,lang
+ assert Path(f'site/assets/motion/openccman-2.2-{film_lang}.mp4').stat().st_size<25*1024*1024,lang
  assert '2.0' in changelog and '2.1' in changelog and 'https://github.com/gewill/OpenCCman/blob/' in changelog,lang
  assert f'/{lang}/changelog.html' in text,lang
  assert f'/{lang}/guides/' in text,lang
  for slug in ARTICLES:
   guide=Path(f'site/{lang}/guides/{slug}.html').read_text()
   assert len(re.findall(r'<h1[ >]',guide))==1 and 'rel="canonical"' in guide,slug
-  assert all(f'hreflang="{other}"' in guide for other in ['en','zh-Hans','zh-Hant']),slug
+  assert all(f'hreflang="{other}"' in guide for other in ['en','zh-Hans','zh-Hant','ja']),slug
 sitemap=ElementTree.parse('site/sitemap.xml').getroot()
 urls={entry.text for entry in sitemap.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
-assert len(urls)==3*(6+len(ARTICLES)),len(urls)
-for lang in ['en','zh-Hans','zh-Hant']:
+assert len(urls)==4*(6+len(ARTICLES)),len(urls)
+for lang in ['en','zh-Hans','zh-Hant','ja']:
  assert f'https://openccman.gewill.org/{lang}/guides/' in urls
  for slug in ARTICLES:
   assert f'https://openccman.gewill.org/{lang}/guides/{slug}' in urls
 assert all(not url.endswith('.html') for url in urls),urls
 # Vertical card tool (#17): page, script and the unicode-range font slices it links.
 manifest=json.loads(Path('scripts/vertical_fonts.json').read_text())
-for lang in ['en','zh-Hans','zh-Hant']:
+for lang in ['en','zh-Hans','zh-Hant','ja']:
  text=Path(f'site/{lang}/vertical-card.html').read_text()
  assert 'data-vertical' in text and '/assets/vertical.js' in text,lang
  assert f'https://openccman.gewill.org/{lang}/vertical-card' in urls,lang
@@ -97,4 +98,4 @@ for key,face in manifest.items():
  assert all(Path(f'site/assets/vertical/{name}').exists() for name in files),key
  assert css.count(f'font-family:"{face["family"]}"')==face['slices'],key
  assert all(name in Path('site/assets/vertical.js').read_text() for name in (key,face['family'])),key
-print('PASS: generated pages, CSP-safe markup, local links, font coverage, three-language guides, privacy, changelogs, preview videos and the vertical card tool')
+print('PASS: generated pages, CSP-safe markup, local links, font coverage, four-language guides, privacy, changelogs, preview videos and the vertical card tool')
