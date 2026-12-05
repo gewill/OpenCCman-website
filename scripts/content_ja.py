@@ -9,7 +9,7 @@ UI = {
 }
 
 SUPPORT = {
-    "title": "サポート", "intro": "ご質問や不具合は開発者までお知らせください。2.4候補版の変換結果については、変換元・変換先と地域の用語設定をご記入ください。画像認識の対象は中国語と英語です。認識結果を報告する際は、問題を再現できる公開サンプルがあると確認に役立ちます。",
+    "title": "サポート", "intro": "ご質問や不具合は開発者までお知らせください。2.4の変換結果については、変換元・変換先と地域の用語設定をご記入ください。画像認識の対象は中国語と英語です。認識結果を報告する際は、問題を再現できる公開サンプルがあると確認に役立ちます。",
     "email_label": "メールで問い合わせる", "restore_title": "購入と復元",
     "restore_body": "Proを復元するには、購入時と同じApple Accountでサインインし、アプリ内で購入を復元してください。返金の申請はAppleが受け付けています。",
     "refund_label": "Appleに返金を申請", "details_lead": "お問い合わせの際にお知らせください",
@@ -24,7 +24,7 @@ PRIVACY = {
     "description": "OpenCCmanで変換する文章、購入情報、お問い合わせメールの取り扱いについて。",
     "updated": "更新日：2026年12月5日", "back": "ホームに戻る",
     "sections": [
-        ["端末内での処理", "OpenCCmanはOpenCCを使って端末上で文章を変換します。入力・読み込み・変換した本文を変換サーバーに送信することはありません。設定と1日の変換回数は端末内に保存します。ファイルの読み込みと書き出しにはシステムのファイル選択画面と、選択した保存先を使用します。2.4候補版の画像の文字認識も端末上で行います。変換履歴は初期設定でオフです。有効にすると、作業画面で変換に成功した原文、結果、設定を端末内に保存します。個別削除と一括削除が可能です。記録をオフにした後も削除でき、保存期間を過ぎた履歴はアプリの実行時に整理します。"],
+        ["端末内での処理", "OpenCCmanはOpenCCを使って端末上で文章を変換します。入力・読み込み・変換した本文を変換サーバーに送信することはありません。設定と1日の変換回数は端末内に保存します。ファイルの読み込みと書き出しにはシステムのファイル選択画面と、選択した保存先を使用します。2.4の画像の文字認識も端末上で行います。変換履歴は初期設定でオフです。有効にすると、作業画面で変換に成功した原文、結果、設定を端末内に保存します。個別削除と一括削除が可能です。記録をオフにした後も削除でき、保存期間を過ぎた履歴はアプリの実行時に整理します。"],
         ["購入とRevenueCat", 'アプリ内課金にはAppleの決済システムとRevenueCatを使用し、購入の確認、復元、Proの利用資格の管理を行います。RevenueCatは購入記録とアプリユーザー識別子を処理します。OpenCCmanのアカウントを作成する必要はなく、RevenueCatの匿名識別子を使用します。購入サービスに必要な端末の機種、OSとアプリのバージョン、言語、App Storeの国または地域もRevenueCatに送信します。iPhoneとiPadではベンダー識別子（IDFV）も含まれます。RevenueCatは接続元のIPアドレスから国や地域を推定することがあります。同社によれば推定後にIPアドレスは保存されません。購入情報は販売分析にも使われます。詳しくは<a href="https://www.revenuecat.com/privacy">RevenueCatのプライバシーポリシー</a>をご覧ください。'],
         ["カスタマーセンター", "iPhoneとiPadの設定にあるカスタマーセンターはRevenueCatが提供します。開くたびに、利用状況の集計のため、匿名識別子、時刻、言語、表示設定を含むイベントがRevenueCatに記録されます。"],
         ["販売通知", "販売状況を把握するため、RevenueCatは購入イベントを開発者のSlackワークスペースに通知します。通知には匿名のアプリユーザー識別子、商品、購入金額が含まれることがあります。閲覧するのは開発者のみです。識別子を氏名、メールアドレス、広告データと結び付けることはありません。保存期間はSlackワークスペースのデータ保持設定に従います。"],
@@ -36,7 +36,7 @@ PRIVACY = {
 HOME = {
     "title": "OpenCCman — 中国語の簡体字・繁体字変換", "h1": ["読み手に合わせて、", "中国語を変換。"],
     "description": "中国語の簡体字・繁体字や台湾・香港の用語を端末上で変換。原文と結果を並べて変更箇所を確認できます。",
-    "intro": '台湾向けの文書に「<span lang=zh-Hans>鼠标</span>」と書くか、「<span lang=zh-Hant-TW>滑鼠</span>」と書くか。OpenCCmanなら、読み手に合わせて中国語の字体と用語を変換し、変わった箇所を確認できます。<a href="changelog.html#version-24">2.4候補版の漢字変換、設定の比較、画像からの文字認識を見る</a>',
+    "intro": '台湾向けの文書に「<span lang=zh-Hans>鼠标</span>」と書くか、「<span lang=zh-Hant-TW>滑鼠</span>」と書くか。OpenCCmanなら、読み手に合わせて中国語の字体と用語を変換し、変わった箇所を確認できます。<a href="changelog.html#version-24">2.4の漢字変換、設定の比較、画像からの文字認識を見る</a>',
     "platforms": "iPhone・iPad・Mac", "features_title": "原文から仕上げまで",
     "features": [
         ["Macで選択した文章を変換", "ショートカットで編集中の選択範囲を置き換えます。操作にはアクセシビリティの許可と対応アプリが必要です。選択範囲やクリップボードが変わると置き換えを中止します。"],
@@ -47,7 +47,7 @@ HOME = {
     "guides_body": "変換先の選び方、TXTの容量制限、Macでの選択範囲の操作を解説します。", "guides_link": "使い方一覧へ", "guides_title": "目的別の使い方", "closing_title": "手元の文章で試す", "closing_break": "", "closing_body": "お使いのデバイスにOpenCCmanをダウンロードしてください。",
 }
 PROOF = dict(alt="一字ずつ変換した場合：{}", caption="OpenCC 1.4.2の実際の変換例", kinds=dict(char="字体", hkv="香港字形", keep="維持", phrase="熟語", twp="台湾の用語", twv="台湾字形"), legend="変換プリセット", live="{preset}：{out}。変更は{n}箇所です。", next="別の例文", notes="変更の内訳", out="結果", presets=dict(s2hk="香港繁体字", s2t="繁体字（OpenCC）", s2twp="台湾正体字＋台湾の用語", t2s="簡体字"), src="原文", summary="原文：{src}。結果：{out}。", to="から")
-LOCALES = dict(breadcrumb="パンくずリスト", back="使い方一覧", changelog="更新履歴", cta_body="iPhone・iPad・Macでお試しください。手順どおりに進めない場合はサポートへご連絡ください。", cta_title="自分の文章で試す", download=UI["download"], home="ホーム", hub_description="中国語の変換、地域ごとのプリセット、TXTの扱い方、Macのショートカットを解説します。", hub_lede="短い文章の変換から始め、必要に応じてファイル操作やショートカットを試してみましょう。", hub_title="OpenCCmanの使い方", label="使い方", language="言語", order=["まず短い文章を変換して原文と比較します。","読み手に合わせて変換先の地域を選びます。","TXTの文字コードと容量を確認します。","Macではほかのアプリの選択範囲を変換できます。","OpenCCの辞書と変換の仕組みを確認します。"], order_title="初めて使う方へ", privacy=UI["privacy"], read="手順を見る →", related="関連する使い方", scope="公開版2.3の英語画面を使う場合、ボタンは英語で表示されます。日本語の画面は2.4候補版で利用できます。2.4候補版では、選択部分を複数の設定でプレビューしてから、文書全体に使う設定を選べます。", skip=UI["skip"], start="はじめに", support="サポート")
+LOCALES = dict(breadcrumb="パンくずリスト", back="使い方一覧", changelog="更新履歴", cta_body="iPhone・iPad・Macでお試しください。手順どおりに進めない場合はサポートへご連絡ください。", cta_title="自分の文章で試す", download=UI["download"], home="ホーム", hub_description="中国語の変換、地域ごとのプリセット、TXTの扱い方、Macのショートカットを解説します。", hub_lede="短い文章の変換から始め、必要に応じてファイル操作やショートカットを試してみましょう。", hub_title="OpenCCmanの使い方", label="使い方", language="言語", order=["まず短い文章を変換して原文と比較します。","読み手に合わせて変換先の地域を選びます。","TXTの文字コードと容量を確認します。","Macではほかのアプリの選択範囲を変換できます。","OpenCCの辞書と変換の仕組みを確認します。"], order_title="初めて使う方へ", privacy=UI["privacy"], read="手順を見る →", related="関連する使い方", scope="2.3の英語画面を使う場合、ボタンは英語で表示されます。日本語の画面は2.4で利用できます。2.4では、選択部分を複数の設定でプレビューしてから、文書全体に使う設定を選べます。", skip=UI["skip"], start="はじめに", support="サポート")
 
 def guide(title, card, summary, body):
     return dict(title=title, card=card, summary=summary, lede=summary, description=summary, body=body)
@@ -62,8 +62,8 @@ ARTICLES = {
 
 ARTICLES["choose-preset"]["description"] = "字体と地域の用語の違いを、同じ中国語の原文から比べます。"
 
-CHANGELOG = dict(title="更新履歴", description="OpenCCmanの新機能と対応環境。", intro="候補版と公開済みバージョンの変更点を紹介します。", releases=[
-    dict(id="version-24", version="2.4", status="内部テスト中の候補版", note="従来の「OpenCC繁体字＋台湾の用語」は「台湾正体字＋台湾の用語」（s2twp）に移行します。「<span lang=zh-Hant>裏</span>」が「<span lang=zh-Hant-TW>裡</span>」になるなど、一部の字形が変わります。", groups=[["新機能", [
+CHANGELOG = dict(title="更新履歴", description="OpenCCmanの新機能と対応環境。", intro="各バージョンの変更点を紹介します。", releases=[
+    dict(id="version-24", version="2.4", status="App Storeで配信中", note="従来の「OpenCC繁体字＋台湾の用語」は「台湾正体字＋台湾の用語」（s2twp）に移行します。「<span lang=zh-Hant>裏</span>」が「<span lang=zh-Hant-TW>裡</span>」になるなど、一部の字形が変わります。", groups=[["新機能", [
         "簡体字・OpenCC繁体字・台湾正体字・香港繁体字の変換元と変換先を指定できます。日本語の旧字体と新字体も相互に変換できます。",
         "16通りの変換設定を無料で比較できます。選択範囲または原稿全体を16 KiBまでプレビューしても、ホーム画面の変換回数は減りません。「変換」を押した場合は通常の回数制限が適用されます。",
         "PNG・JPEG・HEICの画像から中国語や英語の文字を読み取り、認識結果を確認してから原文欄へ送れます。",
