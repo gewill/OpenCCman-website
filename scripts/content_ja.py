@@ -9,7 +9,7 @@ UI = {
 }
 
 SUPPORT = {
-    "title": "サポート", "intro": "ご質問や不具合は開発者までお知らせください。2.4候補版の変換結果については、変換元・変換先と地域の用語設定をご記入ください。画像の文字認識については、問題を再現できる公開サンプルがあると確認に役立ちます。",
+    "title": "サポート", "intro": "ご質問や不具合は開発者までお知らせください。2.4候補版の変換結果については、変換元・変換先と地域の用語設定をご記入ください。画像認識の対象は中国語と英語です。認識結果を報告する際は、問題を再現できる公開サンプルがあると確認に役立ちます。",
     "email_label": "メールで問い合わせる", "restore_title": "購入と復元",
     "restore_body": "Proを復元するには、購入時と同じApple Accountでサインインし、アプリ内で購入を復元してください。返金の申請はAppleが受け付けています。",
     "refund_label": "Appleに返金を申請", "details_lead": "お問い合わせの際にお知らせください",
@@ -47,7 +47,7 @@ HOME = {
     "guides_body": "変換先の選び方、TXTの容量制限、Macでの選択範囲の操作を解説します。", "guides_link": "使い方一覧へ", "guides_title": "目的別の使い方", "closing_title": "手元の文章で試す", "closing_break": "", "closing_body": "お使いのデバイスにOpenCCmanをダウンロードしてください。",
 }
 PROOF = dict(alt="一字ずつ変換した場合：{}", caption="OpenCC 1.4.2の実際の変換例", kinds=dict(char="字体", hkv="香港字形", keep="維持", phrase="熟語", twp="台湾の用語", twv="台湾字形"), legend="変換プリセット", live="{preset}：{out}。変更は{n}箇所です。", next="別の例文", notes="変更の内訳", out="結果", presets=dict(s2hk="香港繁体字", s2t="繁体字（OpenCC）", s2twp="台湾正体字＋台湾の用語", t2s="簡体字"), src="原文", summary="原文：{src}。結果：{out}。", to="から")
-LOCALES = dict(back="使い方一覧", changelog="更新履歴", cta_body="iPhone・iPad・Macでお試しください。手順どおりに進めない場合はサポートへご連絡ください。", cta_title="自分の文章で試す", download=UI["download"], home="ホーム", hub_description="中国語の変換、地域ごとのプリセット、TXTの扱い方、Macのショートカットを解説します。", hub_lede="短い文章の変換から始め、必要に応じてファイル操作やショートカットを試してみましょう。", hub_title="OpenCCmanの使い方", label="使い方", language="言語", order=["まず短い文章を変換して原文と比較します。","読み手に合わせて変換先の地域を選びます。","TXTの文字コードと容量を確認します。","Macではほかのアプリの選択範囲を変換できます。","OpenCCの辞書と変換の仕組みを確認します。"], order_title="初めて使う方へ", privacy=UI["privacy"], read="手順を見る →", related="関連する使い方", scope="公開版2.3の手順です。2.4候補版では、選択部分を複数の設定でプレビューしてから、文書全体に使う設定を選べます。", skip=UI["skip"], start="はじめに", support="サポート")
+LOCALES = dict(breadcrumb="パンくずリスト", back="使い方一覧", changelog="更新履歴", cta_body="iPhone・iPad・Macでお試しください。手順どおりに進めない場合はサポートへご連絡ください。", cta_title="自分の文章で試す", download=UI["download"], home="ホーム", hub_description="中国語の変換、地域ごとのプリセット、TXTの扱い方、Macのショートカットを解説します。", hub_lede="短い文章の変換から始め、必要に応じてファイル操作やショートカットを試してみましょう。", hub_title="OpenCCmanの使い方", label="使い方", language="言語", order=["まず短い文章を変換して原文と比較します。","読み手に合わせて変換先の地域を選びます。","TXTの文字コードと容量を確認します。","Macではほかのアプリの選択範囲を変換できます。","OpenCCの辞書と変換の仕組みを確認します。"], order_title="初めて使う方へ", privacy=UI["privacy"], read="手順を見る →", related="関連する使い方", scope="公開版2.3の手順です。2.4候補版では、選択部分を複数の設定でプレビューしてから、文書全体に使う設定を選べます。", skip=UI["skip"], start="はじめに", support="サポート")
 
 def guide(title, card, summary, body):
     return dict(title=title, card=card, summary=summary, lede=summary, description=summary, body=body)
@@ -61,10 +61,10 @@ ARTICLES = {
 }
 
 CHANGELOG = dict(title="更新履歴", description="OpenCCmanの新機能と対応環境。", intro="候補版と公開済みバージョンの変更点を紹介します。", releases=[
-    dict(id="version-24", version="2.4", status="内部テスト中の候補版", groups=[["新機能", [
+    dict(id="version-24", version="2.4", status="内部テスト中の候補版", note="従来の「OpenCC繁体字＋台湾の用語」は「台湾正体字＋台湾の用語」（s2twp）に移行します。「裏」が「裡」になるなど、一部の字形が変わります。", groups=[["新機能", [
         "簡体字・OpenCC繁体字・台湾正体字・香港繁体字の変換元と変換先を指定できます。日本語の旧字体と新字体も相互に変換できます。",
         "16通りの変換設定を無料で比較できます。選択範囲または原稿全体を16 KiBまでプレビューしても、ホーム画面の変換回数は減りません。「変換」を押した場合は通常の回数制限が適用されます。",
-        "PNG・JPEG・HEICの画像から文字を読み取り、認識結果を確認してから原文欄へ送れます。",
+        "PNG・JPEG・HEICの画像から中国語や英語の文字を読み取り、認識結果を確認してから原文欄へ送れます。",
         "任意で有効にできる端末内履歴に原文・結果・設定を保存できます。初期設定はオフです。保存期間は7日間で、最大20件、合計10 MiBまで。個別削除と一括削除に対応します。",
         "台湾繁体字・香港繁体字・日本語の表示と、システム言語への追従に対応します。以前から繁体字を選択していた場合は台湾繁体字を引き継ぎます。"]]]),
     dict(id="version-23", version="2.3", date="2026年11月19日公開", groups=[["主な変更", ["原文と結果の差分表示、MacでのTXTの一括変換、iPhone・iPadの共有シートからの変換に対応しました。","Macのショートカットで編集可能な選択範囲を置き換える動作を修正しました。"]]]),
@@ -72,4 +72,4 @@ CHANGELOG = dict(title="更新履歴", description="OpenCCmanの新機能と対�
     dict(id="version-21", version="2.1", date="2026年10月1日公開", groups=[["主な変更", ["MacのProで最大1 GiBのTXTの直接変換に対応しました。ショートカットアプリから4つのプリセットを利用できます。"]]]),
     dict(id="version-20", version="2.0", date="2026年9月28日公開", groups=[["主な変更", ["4種類のプリセットを追加しました。Mac・iPadでは原文と結果の上下・左右配置を選べます。"]]]),
 ], history=dict(id="history", title="以前のバージョン", range="1.0–1.2", items=["1.2で依存ライブラリを更新しました。","1.1でMacのサービスと選択範囲のショートカットを追加しました。","1.0でiPhone・iPad・Macに対応しました。"], link='<a href="https://github.com/gewill/OpenCCman/blob/main/CHANGELOG.md">すべての変更を見る</a>'))
-VERTICAL = dict(title="中国語の縦書きカード — OpenCCman", h1="縦書きカード", description="中国語の文章を縦書きに組み、画像として保存します。", lede="文章を貼り付けると、右から左へ縦書きに組めます。句読点の位置を選び、署名や印章を添えてPNGに書き出せます。", auto="収まる最大サイズ", convert='簡体字と繁体字を変換する場合は、先に<a href="/ja/">OpenCCman</a>で変換してから貼り付けてください。', download="PNGをダウンロード", export="PNGに書き出す", failed="書き出せませんでした：{error}", font="書体", fonts={"hand":"霞鶩文楷","serif-sc":"Noto Serif SC","serif-tc":"Noto Serif TC","system":"システムフォント"}, hint="iPhoneでは画像を長押しして「写真に保存」を選択します。", home_link="文章を縦書きカードにする", loading="書体を読み込み中…", nojs="縦書きカードにはJavaScriptが必要です。", overflow="必要な列数は{need}列ですが、収まるのは{cols}列です。文章を短くするか、組み方を調整してください。", paper="用紙", papers=dict(grid="原稿用紙",ink="墨色",paper="和紙"), per="1列の文字数", preview="カードのプレビュー", privacy="入力した文章はこのブラウザ内で組版します。外部には送信されません。", punct="句読点の位置", puncts=dict(cn="中国大陸式・右上",tw="台湾式・中央"), quotes="引用符をかぎ括弧「」『』に変換", result="書き出した画像", result_alt="縦書きカードの画像", samples="例文", scale="画像の幅", seal="印章（4文字まで）", share="共有…", sig="署名", size="縦横比", text="本文", sample_list=[["山居秋暝","空山新雨后，天气晚来秋。\n明月松间照，清泉石上流。","唐 · 王维","摩诘"],["短い文章","夜里下过一场雨，早上的街道还是湿的。","十月 · 记","日常"]])
+VERTICAL = dict(title="中国語の縦書きカード — OpenCCman", h1="縦書きカード", description="中国語の文章を縦書きに組み、画像として保存します。", lede="文章を貼り付けると、右から左へ縦書きに組めます。句読点の位置を選び、署名や印章を添えてPNGに書き出せます。", auto="収まる最大サイズ", convert='簡体字と繁体字を変換する場合は、先に<a href="/ja/">OpenCCman</a>で変換してから貼り付けてください。', download="PNGをダウンロード", export="PNGに書き出す", failed="書き出せませんでした：{error}", font="書体", fonts={"hand":"霞鹜文楷","serif-sc":"Noto Serif SC","serif-tc":"Noto Serif TC","system":"システムフォント"}, hint="iPhoneでは画像を長押しして「写真に保存」を選択します。", home_link="文章を縦書きカードにする", loading="書体を読み込み中…", nojs="縦書きカードにはJavaScriptが必要です。", overflow="必要な列数は{need}列ですが、収まるのは{cols}列です。文章を短くするか、組み方を調整してください。", paper="用紙", papers=dict(grid="原稿用紙",ink="墨色",paper="和紙"), per="1列の文字数", preview="カードのプレビュー", privacy="入力した文章はこのブラウザ内で組版します。外部には送信されません。", punct="句読点の位置", puncts=dict(cn="中国大陸式・右上",tw="台湾式・中央"), quotes="引用符をかぎ括弧「」『』に変換", result="書き出した画像", result_alt="縦書きカードの画像", samples="例文", scale="画像の幅", seal="印章（4文字まで）", share="共有…", sig="署名", size="縦横比", text="本文", sample_list=[["山居秋暝","空山新雨后，天气晚来秋。\n明月松间照，清泉石上流。","唐 · 王维","摩诘"],["短い文章","夜里下过一场雨，早上的街道还是湿的。","十月 · 记","日常"]])

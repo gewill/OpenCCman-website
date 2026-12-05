@@ -529,7 +529,7 @@ def article(lang, slug):
     scope = a.get("scope") or f'{c["scope"]} <a href="{changelog}">{UI[lang]["changelog"]}</a>'
     page = (
         '<div class="wrap"><header class="page-head">'
-        f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{page_path(lang, "home")}">{c["home"]}</a>{CHEV}'
+        f'<nav class="crumbs" aria-label="{c.get("breadcrumb", "Breadcrumb")}"><a href="{page_path(lang, "home")}">{c["home"]}</a>{CHEV}'
         f'<a href="{page_path(lang, "guides")}">{c["label"]}</a></nav>'
         f'{heading("h1", a["title"], lang)}<p class="lede">{a["lede"]}</p></header>'
         f'<div class="reading"><aside class="margin">{note(lang, scope)}</aside><div class="prose">{body}</div></div>'

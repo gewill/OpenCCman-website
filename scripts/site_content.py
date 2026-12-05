@@ -163,7 +163,7 @@ HOME = {
             "让中文，",
             "恰如其分。"
         ],
-        "intro": "OpenCCman 2.3 帮你查看每处转换差异，恢复 Mac 快捷键原位替换，并新增 Mac 批量 TXT 转换与 iPhone、iPad 分享菜单转换。正文由 OpenCC 在设备本地处理。 <a href=\"changelog.html#version-24\">查看 2.4 候选版的多配置预览、图片取字和本地历史</a>",
+        "intro": "OpenCCman 2.3 帮你查看每处转换差异，恢复 Mac 快捷键原位替换，并新增 Mac 批量 TXT 转换与 iPhone、iPad 分享菜单转换。正文由 OpenCC 在设备本地处理。<a href=\"changelog.html#version-24\">查看 2.4 候选版的多配置预览、图片取字和本地历史</a>",
         "platforms": "iPhone · iPad · Mac",
         "features_title": "熟悉的文字，合适的表达。",
         "features": [
@@ -219,7 +219,7 @@ HOME = {
             "讓中文，",
             "恰如其分。"
         ],
-        "intro": "OpenCCman 2.3 協助你查看每處轉換差異，恢復 Mac 快速鍵原地取代，並新增 Mac 批次 TXT 轉換與 iPhone、iPad 分享選單轉換。正文由 OpenCC 在裝置本機處理。 <a href=\"changelog.html#version-24\">查看 2.4 候選版的設定比較、圖片取字與本機歷史紀錄</a>",
+        "intro": "OpenCCman 2.3 協助你查看每處轉換差異，恢復 Mac 快速鍵原地取代，並新增 Mac 批次 TXT 轉換與 iPhone、iPad 分享選單轉換。正文由 OpenCC 在裝置本機處理。<a href=\"changelog.html#version-24\">查看 2.4 候選版的設定比較、圖片取字與本機歷史紀錄</a>",
         "platforms": "iPhone · iPad · Mac",
         "features_title": "熟悉的文字，合適的表達。",
         "features": [
@@ -335,6 +335,7 @@ CHANGELOG = {
                 "id": "version-24",
                 "version": "2.4",
                 "status": "内部候选",
+                "note": "升级前选用「OpenCC 繁体＋台湾词组」的设置会迁移为「台湾正体＋台湾词组」（s2twp）。例如「裏」可能变成「裡」。",
                 "groups": [
                     [
                         "新增",
@@ -493,6 +494,7 @@ CHANGELOG = {
                 "id": "version-24",
                 "version": "2.4",
                 "status": "內部候選",
+                "note": "升級前選用「OpenCC 繁體＋臺灣詞組」的設定會移轉為「臺灣正體＋臺灣詞組」（s2twp）。例如「裏」可能變成「裡」。",
                 "groups": [
                     [
                         "新增",
@@ -651,6 +653,7 @@ CHANGELOG = {
                 "id": "version-24",
                 "version": "2.4",
                 "status": "Internal release candidate",
+                "note": "An existing OpenCC Traditional + Taiwan idioms setting migrates to Taiwan Standard + Taiwan idioms (s2twp). Some character forms change, for example 裏 to 裡.",
                 "groups": [
                     [
                         "Added",
@@ -805,7 +808,7 @@ CHANGELOG = {
 SUPPORT = {
     "zh-Hans": {
         "title": "联系支持",
-        "intro": "遇到问题，或想提出建议？欢迎直接联系开发者。 如果使用 2.4 候选版，请注明转换的来源、目标和地域用词。反馈图片取字问题时，可提供能复现问题的公开示例。",
+        "intro": "遇到问题，或想提出建议？欢迎直接联系开发者。如果使用 2.4 候选版，请注明转换的来源、目标和地域用词。反馈图片取字问题时，可提供能复现问题的公开示例。",
         "email_label": "发送邮件",
         "restore_title": "购买与恢复",
         "restore_body": "如需恢复 Pro，请使用购买时的 Apple 账号，并在应用内选择恢复购买。退款申请由 Apple 处理。",
@@ -824,7 +827,7 @@ SUPPORT = {
     },
     "zh-Hant": {
         "title": "聯絡支援",
-        "intro": "遇到問題，或想提出建議？歡迎直接聯絡開發者。 若使用 2.4 候選版，請註明轉換的來源、目標及地區用詞。回報圖片取字問題時，可提供能重現問題的公開範例。",
+        "intro": "遇到問題，或想提出建議？歡迎直接聯絡開發者。若使用 2.4 候選版，請註明轉換的來源、目標及地區用詞。回報圖片取字問題時，可提供能重現問題的公開範例。",
         "email_label": "傳送電子郵件",
         "restore_title": "購買與回復",
         "restore_body": "如需回復 Pro，請使用購買時的 Apple 帳號，並在應用程式內選擇回復購買。退款申請由 Apple 處理。",
@@ -931,7 +934,7 @@ PRIVACY = {
     "en": {
         "title": "Privacy policy",
         "description": "How OpenCCman handles the text you convert, purchase information and support email.",
-        "updated": "Updated 5 December 2026",
+        "updated": "Updated December 5, 2026",
         "sections": [
             [
                 "On-device conversion",
