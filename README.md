@@ -6,7 +6,7 @@
 - 免费地址：https://openccman-website.pages.dev/
 - 正式域名：https://openccman.gewill.org/
   已绑定并通过 HTTPS 验证。
-- 语言路径：`/zh-Hans/`、`/zh-Hant/`、`/en/`
+- 语言路径：`/zh-Hans/`、`/zh-Hant/`、`/en/`、`/ja/`
 - 隐私政策：各语言下的 `privacy.html`
 - 支持页面：各语言下的 `support.html`
 - 更新记录：各语言下的 `changelog.html`，按应用仓库 `CHANGELOG.md` 提炼；未发布版本明确标为候选。
@@ -22,7 +22,7 @@ python3 -m http.server 8769 --directory site
 ./deploy.sh
 ```
 
-所有页面、`sitemap.xml` 和 `site/assets/specimens.js` 都由 `python3 scripts/build_site.py` 生成：指南的三语正文在 `scripts/guide_content.py`，首页、更新记录、支持、隐私、404 和语言选择页的三语文案在 `scripts/site_content.py`。改完文案先生成，再运行 `scripts/check.py`；检查会拒绝未同步的生成页、失效站内链接、内联样式或脚本（CSP 只允许同源资源）以及缺字的字体子集。指南结构参考 [iPerfman Guides](https://iperfman.com/en/guides/) 的目录、独立问题页和步骤式说明，文案与功能边界按 OpenCCman 已发布版单独核实。
+所有页面、`sitemap.xml` 和 `site/assets/specimens.js` 都由 `python3 scripts/build_site.py` 生成：英、简中、繁中指南正文在 `scripts/guide_content.py`，首页、更新记录、支持、隐私、404 和语言选择页的对应文案在 `scripts/site_content.py`，日语全站文案在 `scripts/content_ja.py`。改完文案先生成，再运行 `scripts/check.py`；检查会拒绝未同步的生成页、失效站内链接、内联样式或脚本（CSP 只允许同源资源）以及缺字的字体子集。指南结构参考 [iPerfman Guides](https://iperfman.com/en/guides/) 的目录、独立问题页和步骤式说明，文案与功能边界按 OpenCCman 已发布版单独核实。
 
 首页校样台和预设指南对照表里的转换示例来自 `scripts/specimens.json`，由 `python3 scripts/specimens.py` 调用 OpenCC 1.4.2（App 内置版本）生成，并逐句核对整句输出。App 的四个预设对应 OpenCC 的 `t2s`、`s2t`、`s2twp`、`s2hk`。装有 OpenCC 1.4.2 时 `check.py` 会重算比对，否则打印 SKIP。
 
@@ -34,7 +34,7 @@ Cloudflare 静态资源请求免费且不限量；不启用 Functions、数据�
 
 ## 竖排卡片工具
 
-工具页由 `build_site.py` 生成三语表单，`site/assets/vertical.js` 在 canvas 上逐字排版：每字一格，从右到左，处理避头尾、句读悬挂、大陆或台湾的标点位置、纵中横和横排英文。预览和导出的 PNG 出自同一套绘制代码。CSS `writing-mode` 方案在原型阶段比较过并放弃，实测和理由见 [#17](https://github.com/gewill/OpenCCman-website/issues/17)。
+工具页由 `build_site.py` 生成四语表单，`site/assets/vertical.js` 在 canvas 上逐字排版：每字一格，从右到左，处理避头尾、句读悬挂、大陆或台湾的标点位置、纵中横和横排英文。预览和导出的 PNG 出自同一套绘制代码。CSS `writing-mode` 方案在原型阶段比较过并放弃，实测和理由见 [#17](https://github.com/gewill/OpenCCman-website/issues/17)。
 
 访客输入的字无法预知，所以卡片字体不走 `fonts.py` 的按用字子集，而是由 `scripts/vertical_fonts.py` 把思源宋体简、繁和霞鹜文楷切成按 `unicode-range` 按需加载的 WOFF2 切片，放在 `site/assets/vertical/`，每套字体一个 CSS。切片分组沿用 Google Fonts 按字频的分组（记录在 `scripts/vertical_slices.json`），覆盖 GB 2312、Big5 和常用标点；更生僻的字在画布上退回系统字体。重做切片：
 

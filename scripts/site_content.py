@@ -163,7 +163,7 @@ HOME = {
             "让中文，",
             "恰如其分。"
         ],
-        "intro": "OpenCCman 2.3 帮你查看每处转换差异，恢复 Mac 快捷键原位替换，并新增 Mac 批量 TXT 转换与 iPhone、iPad 分享菜单转换。正文由 OpenCC 在设备本地处理。",
+        "intro": "OpenCCman 2.3 帮你查看每处转换差异，恢复 Mac 快捷键原位替换，并新增 Mac 批量 TXT 转换与 iPhone、iPad 分享菜单转换。正文由 OpenCC 在设备本地处理。<a href=\"changelog.html#version-24\">查看 2.4 候选版的多配置预览、图片取字和本地历史</a>",
         "platforms": "iPhone · iPad · Mac",
         "features_title": "熟悉的文字，合适的表达。",
         "features": [
@@ -219,7 +219,7 @@ HOME = {
             "讓中文，",
             "恰如其分。"
         ],
-        "intro": "OpenCCman 2.3 協助你查看每處轉換差異，恢復 Mac 快速鍵原地取代，並新增 Mac 批次 TXT 轉換與 iPhone、iPad 分享選單轉換。正文由 OpenCC 在裝置本機處理。",
+        "intro": "OpenCCman 2.3 協助你查看每處轉換差異，恢復 Mac 快速鍵原地取代，並新增 Mac 批次 TXT 轉換與 iPhone、iPad 分享選單轉換。正文由 OpenCC 在裝置本機處理。<a href=\"changelog.html#version-24\">查看 2.4 候選版的設定比較、圖片取字與本機歷史紀錄</a>",
         "platforms": "iPhone · iPad · Mac",
         "features_title": "熟悉的文字，合適的表達。",
         "features": [
@@ -274,7 +274,7 @@ HOME = {
         "h1": [
             "Chinese, in the right words."
         ],
-        "intro": "OpenCCman 2.3 shows each conversion difference, restores in-place Mac shortcut replacement, and adds Mac batch TXT conversion and a Share sheet action on iPhone and iPad. OpenCC processes your text on your device.",
+        "intro": "OpenCCman 2.3 shows each conversion difference, restores in-place Mac shortcut replacement, and adds Mac batch TXT conversion and a Share sheet action on iPhone and iPad. OpenCC processes your text on your device. <a href=\"changelog.html#version-24\">Explore configuration previews, text from images and local history in the 2.4 candidate</a>",
         "platforms": "iPhone · iPad · Mac",
         "features_title": "Familiar words. Regional nuance.",
         "features": [
@@ -331,6 +331,24 @@ CHANGELOG = {
         "description": "OpenCCman iPhone、iPad 和 Mac 版本的更新内容、兼容范围与文件限制。",
         "intro": "这里记录用户能感知的变化及系统、文件格式限制。完整的工程变更保留在应用仓库。",
         "releases": [
+            {
+                "id": "version-24",
+                "version": "2.4",
+                "status": "内部候选",
+                "note": "升级前选用「OpenCC 繁体＋台湾词组」的设置会迁移为「台湾正体＋台湾词组」（s2twp）。例如「裏」可能变成「裡」。",
+                "groups": [
+                    [
+                        "新增",
+                        [
+                            "选择来源和目标，转换简体、OpenCC 标准繁体、台湾繁体或香港繁体，也能在日文新旧字形之间互转。",
+                            "免费对照 16 种转换配置。预览选区或全文（最多 16 KiB）不扣次数，点击主页「转换」时沿用现有规则。",
+                            "从 PNG、JPEG 或 HEIC 图片取字，校对后再送到工作区。",
+                            "本地历史默认关闭。开启后可恢复原文、结果和配置，逐条删除或清空；最多 20 条、合计 10 MiB、保留 7 天。",
+                            "界面可选台湾繁体、香港繁体或日语，也可跟随系统。已有繁体选择保留为台湾繁体。"
+                        ]
+                    ]
+                ]
+            },
             {
                 "id": "version-23",
                 "version": "2.3",
@@ -473,6 +491,24 @@ CHANGELOG = {
         "intro": "這裡記錄使用者能察覺的變更，以及系統與檔案格式限制。完整工程變更保留在 App 儲存庫。",
         "releases": [
             {
+                "id": "version-24",
+                "version": "2.4",
+                "status": "內部候選",
+                "note": "升級前選用「OpenCC 繁體＋臺灣詞組」的設定會移轉為「臺灣正體＋臺灣詞組」（s2twp）。例如「裏」可能變成「裡」。",
+                "groups": [
+                    [
+                        "新增",
+                        [
+                            "選擇來源和目標，轉換簡體、OpenCC 標準繁體、臺灣繁體或香港繁體，也能在日文新舊字體之間互轉。",
+                            "免費比較 16 種轉換設定。預覽選取範圍或全文（最多 16 KiB）不計次，按首頁的「轉換」時沿用原有規則。",
+                            "從 PNG、JPEG 或 HEIC 圖片擷取文字，校對後再送到工作區。",
+                            "本機歷史紀錄預設關閉。啟用後可還原原文、結果與設定，逐筆刪除或清空；最多 20 筆、合計 10 MiB、保留 7 天。",
+                            "介面可選臺灣繁體、香港繁體或日文，也可跟隨系統。原有的繁體選擇會保留為臺灣繁體。"
+                        ]
+                    ]
+                ]
+            },
+            {
                 "id": "version-23",
                 "version": "2.3",
                 "date": "2026 年 11 月 19 日發布",
@@ -614,6 +650,24 @@ CHANGELOG = {
         "intro": "Release notes describe changes you can use, along with platform and file-format limits. The full engineering history remains in the app repository.",
         "releases": [
             {
+                "id": "version-24",
+                "version": "2.4",
+                "status": "Internal release candidate",
+                "note": "An existing OpenCC Traditional + Taiwan idioms setting migrates to Taiwan Standard + Taiwan idioms (s2twp). Some character forms change, for example 裏 to 裡.",
+                "groups": [
+                    [
+                        "Added",
+                        [
+                            "Choose source and target standards for Simplified, OpenCC Traditional, Taiwan Traditional and Hong Kong Traditional Chinese, or convert Japanese kanji between old and modern forms.",
+                            "Compare 16 configurations for free. Preview a selection or a full draft up to 16 KiB without using a daily conversion. Selecting Convert in the workspace uses the usual allowance.",
+                            "Extract text from a PNG, JPEG or HEIC image and proofread it before sending it to the workspace.",
+                            "Optional on-device history saves the source, result and settings. Restore or delete individual entries, or clear the list. History is off by default and keeps up to 20 entries within 10 MiB for seven days.",
+                            "Choose a Taiwan Traditional Chinese, Hong Kong Traditional Chinese or Japanese interface, or follow the system. An existing Traditional Chinese preference keeps the Taiwan interface."
+                        ]
+                    ]
+                ]
+            },
+            {
                 "id": "version-23",
                 "version": "2.3",
                 "date": "Published 19 November 2026",
@@ -754,7 +808,7 @@ CHANGELOG = {
 SUPPORT = {
     "zh-Hans": {
         "title": "联系支持",
-        "intro": "遇到问题，或想提出建议？欢迎直接联系开发者。",
+        "intro": "遇到问题，或想提出建议？欢迎直接联系开发者。如果使用 2.4 候选版，请注明转换的来源、目标和地域用词。反馈图片取字问题时，可提供能复现问题的公开示例。",
         "email_label": "发送邮件",
         "restore_title": "购买与恢复",
         "restore_body": "如需恢复 Pro，请使用购买时的 Apple 账号，并在应用内选择恢复购买。退款申请由 Apple 处理。",
@@ -773,7 +827,7 @@ SUPPORT = {
     },
     "zh-Hant": {
         "title": "聯絡支援",
-        "intro": "遇到問題，或想提出建議？歡迎直接聯絡開發者。",
+        "intro": "遇到問題，或想提出建議？歡迎直接聯絡開發者。若使用 2.4 候選版，請註明轉換的來源、目標及地區用詞。回報圖片取字問題時，可提供能重現問題的公開範例。",
         "email_label": "傳送電子郵件",
         "restore_title": "購買與回復",
         "restore_body": "如需回復 Pro，請使用購買時的 Apple 帳號，並在應用程式內選擇回復購買。退款申請由 Apple 處理。",
@@ -792,7 +846,7 @@ SUPPORT = {
     },
     "en": {
         "title": "Support",
-        "intro": "Have a question, a problem or an idea? Contact the developer directly.",
+        "intro": "Have a question, a problem or an idea? Contact the developer directly. When reporting a conversion issue in the 2.4 candidate, include the source, target and regional phrase setting. For image recognition issues, a public sample that reproduces the problem is helpful.",
         "email_label": "Email support",
         "restore_title": "Purchases & restoration",
         "restore_body": "To restore Pro, use the Apple account used for the purchase and choose Restore Purchases in the app. Refund requests are handled by Apple.",
@@ -816,11 +870,11 @@ PRIVACY = {
     "zh-Hans": {
         "title": "隐私政策",
         "description": "OpenCCman 如何处理您输入的文字、购买信息和支持邮件。",
-        "updated": "更新日期：2026 年 9 月 19 日",
+        "updated": "更新日期：2026 年 12 月 5 日",
         "sections": [
             [
                 "本机转换",
-                "OpenCCman 使用 OpenCC 在设备上转换文本。应用不会将您输入、导入或转换的正文发送到转换服务器。偏好设置和每日转换额度保存在本地。打开与导出文件通过系统文件选择器及您选择的存储位置处理。"
+                "OpenCCman 使用 OpenCC 在设备上转换文本。应用不会将您输入、导入或转换的正文发送到转换服务器。偏好设置和每日转换额度保存在本地。打开与导出文件通过系统文件选择器及您选择的存储位置处理。2.4 候选版在设备上识别所选图片中的文字。转换历史默认关闭。启用后，仅在本机保存主页成功转换的原文、结果和配置；可逐条删除或清空。关闭记录后，已有条目仍可删除，应用运行时会清理到期条目。"
             ],
             [
                 "购买与 RevenueCat",
@@ -848,11 +902,11 @@ PRIVACY = {
     "zh-Hant": {
         "title": "隱私權政策",
         "description": "OpenCCman 如何處理您輸入的文字、購買資訊和支援郵件。",
-        "updated": "更新日期：2026 年 9 月 19 日",
+        "updated": "更新日期：2026 年 12 月 5 日",
         "sections": [
             [
                 "本機轉換",
-                "OpenCCman 使用 OpenCC 在裝置上轉換文字。應用程式不會將您輸入、匯入或轉換的正文傳送至轉換伺服器。偏好設定和每日轉換額度儲存在本機。開啟與匯出檔案透過系統檔案選擇器及您選擇的儲存位置處理。"
+                "OpenCCman 使用 OpenCC 在裝置上轉換文字。應用程式不會將您輸入、匯入或轉換的正文傳送至轉換伺服器。偏好設定和每日轉換額度儲存在本機。開啟與匯出檔案透過系統檔案選擇器及您選擇的儲存位置處理。2.4 候選版會在裝置上辨識所選圖片中的文字。轉換歷史紀錄預設關閉。啟用後，僅在本機儲存首頁成功轉換的原文、結果與設定。可逐筆刪除或清空。關閉記錄後，仍可刪除原有項目，App 執行時會清理到期項目。"
             ],
             [
                 "購買與 RevenueCat",
@@ -880,11 +934,11 @@ PRIVACY = {
     "en": {
         "title": "Privacy policy",
         "description": "How OpenCCman handles the text you convert, purchase information and support email.",
-        "updated": "Updated September 19, 2026",
+        "updated": "Updated December 5, 2026",
         "sections": [
             [
                 "On-device conversion",
-                "OpenCCman converts text on your device using OpenCC. The app does not send the text you enter, import or convert to a conversion server. Preferences and daily conversion allowances are stored locally. Files you open or export are handled through the system file picker and the storage location you choose."
+                "OpenCCman converts text on your device using OpenCC. The app does not send the text you enter, import or convert to a conversion server. Preferences and daily conversion allowances are stored locally. Files you open or export are handled through the system file picker and the storage location you choose. The 2.4 candidate recognizes text in selected images on the device. Conversion history is off by default. When enabled, it stores the source, result and settings of successful workspace conversions on this device. You can delete individual entries or clear the list. Turning recording off still allows deletion, and the app removes expired entries when it runs."
             ],
             [
                 "Purchases and RevenueCat",
@@ -1069,3 +1123,17 @@ VERTICAL = {
         "home_link": "Set a passage as a vertical card"
     }
 }
+
+# Keep each locale's authored copy together.
+import content_ja
+
+UI["ja"] = content_ja.UI
+HOME["ja"] = content_ja.HOME
+PROOF["ja"] = content_ja.PROOF
+SUPPORT["ja"] = content_ja.SUPPORT
+PRIVACY["ja"] = content_ja.PRIVACY
+CHANGELOG["ja"] = content_ja.CHANGELOG
+VERTICAL["ja"] = content_ja.VERTICAL
+LANG_CELLS.append(["ja", "日", "日本語"])
+NOT_FOUND["lines"].append(["ja", "ページが見つかりません。"])
+NOT_FOUND["links"].append(["ja", "/ja/", "日本語のホームへ"])

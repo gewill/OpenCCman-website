@@ -20,7 +20,7 @@ from site_content import CHANGELOG, HOME, LANG_CELLS, NOT_FOUND, PRIVACY, PROOF,
 SCRIPTS = Path(__file__).resolve().parent
 SITE = SCRIPTS.parent / "site"
 ORIGIN = "https://openccman.gewill.org"
-LANGUAGES = ("zh-Hans", "zh-Hant", "en")
+LANGUAGES = tuple(cell[0] for cell in LANG_CELLS)
 APP_STORE = "https://apps.apple.com/app/id6474449401"
 PRESET_ORDER = ("t2s", "s2t", "s2twp", "s2hk")
 OUT_LANG = {"t2s": "zh-Hans", "s2t": "zh-Hant", "s2twp": "zh-Hant-TW", "s2hk": "zh-Hant-HK"}
@@ -40,6 +40,8 @@ GLYPHS = {"serif-sc": set(), "serif-tc": set(), "hand": set()}
 
 def display(text, lang):
     """Record text set in the display serif; Latin display text uses the SC subset."""
+    if lang == "ja":
+        return text
     GLYPHS["serif-tc" if lang.startswith("zh-Hant") else "serif-sc"].update(text)
     return text
 
@@ -248,7 +250,7 @@ def stamp(label, href=APP_STORE):
 
 def note(lang, html):
     mark = UI[lang]["note"]
-    if lang != "en":
+    if lang.startswith("zh"):
         hand(mark)
     return f'<aside class="note"><span class="note-mark" aria-hidden="true">{mark}</span><p>{html}</p></aside>'
 
@@ -388,7 +390,7 @@ def toc(lang, annotated=False, exclude=None):
         pencil = ""
         if annotated:
             order = LOCALES[lang]["order"][index - 1]
-            if lang != "en":
+            if lang.startswith("zh"):
                 hand(order)
             pencil = f'<span class="pencil">{order}</span>'
         rows.append(
@@ -410,7 +412,8 @@ def home(lang):
     for (title, text), fig in zip(h["features"], feature_figs(lang)):
         display(title, lang)
         features += f'<article class="feature"><div><h3>{title}</h3><p>{text}</p></div>{fig}</article>'
-    video = f"/assets/motion/openccman-2-{lang}"
+    film_lang = "en" if lang == "ja" else lang
+    video = f"/assets/motion/openccman-2-{film_lang}"
     features_title = heading("h2", h["features_title"], lang, attrs=' id="features-title"')
     film_title = heading("h2", h["film_title"], lang, attrs=' id="film-title"')
     guides_title = heading("h2", h["guides_title"], lang, attrs=' id="guides-title"')
@@ -464,7 +467,7 @@ def hub(lang):
     c = LOCALES[lang]
     changelog = page_path(lang, "changelog")
     title_html = heading("h1", c["hub_title"], lang, cls="ms-xl", keep_together=(c["label"],))
-    if lang != "en":
+    if lang.startswith("zh"):
         hand(c["order_title"])
     scope = note(lang, f'{c["scope"]} <a href="{changelog}">{UI[lang]["changelog"]}</a>')
     body = (
@@ -490,6 +493,7 @@ def preset_table(lang):
     labels = {
         "zh-Hans": ("预设", "说明", "表头是原文，着重号标出每个预设改动的字。简体中文一行把台湾正体结果转回简体：字形变了，用语保持原样。示例均为 OpenCC 1.4.2 实际转换结果。"),
         "zh-Hant": ("預設", "說明", "表頭是原文，著重號標出每個預設改動的字。簡體中文一列把臺灣正體結果轉回簡體：字形變了，用語維持原樣。範例均為 OpenCC 1.4.2 實際轉換結果。"),
+        "ja": ("プリセット", "変換の特徴", "列見出しは原文です。傍点は各設定で変わる文字を示します。簡体字の行では台湾の語を維持したまま字体を戻しています。OpenCC 1.4.2による変換例です。"),
         "en": ("Preset", "What it does", "Column headings are the source text; dots mark the characters each preset changes. The Simplified Chinese row converts the Taiwan result back: the characters change, the Taiwan terms stay. All examples are actual OpenCC 1.4.2 output."),
     }[lang]
     head_cells = "".join(f'<th scope="col" lang="zh-Hans">{esc(s["base"])}</th>' for s in samples)
@@ -525,7 +529,7 @@ def article(lang, slug):
     scope = a.get("scope") or f'{c["scope"]} <a href="{changelog}">{UI[lang]["changelog"]}</a>'
     page = (
         '<div class="wrap"><header class="page-head">'
-        f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{page_path(lang, "home")}">{c["home"]}</a>{CHEV}'
+        f'<nav class="crumbs" aria-label="{c.get("breadcrumb", "Breadcrumb")}"><a href="{page_path(lang, "home")}">{c["home"]}</a>{CHEV}'
         f'<a href="{page_path(lang, "guides")}">{c["label"]}</a></nav>'
         f'{heading("h1", a["title"], lang)}<p class="lede">{a["lede"]}</p></header>'
         f'<div class="reading"><aside class="margin">{note(lang, scope)}</aside><div class="prose">{body}</div></div>'
@@ -601,7 +605,8 @@ def privacy(lang):
     p = PRIVACY[lang]
     rows = ""
     for gloss, paragraph in p["sections"]:
-        hand(gloss)
+        if lang != "ja":
+            hand(gloss)
         rows += f'<div class="gloss-row"><h2 class="gloss">{gloss}</h2><p>{paragraph}</p></div>'
     body = (
         f'<div class="wrap"><header class="page-head">{heading("h1", p["title"], lang, cls="ms-xl")}'
@@ -615,7 +620,7 @@ def privacy(lang):
 
 # Each page starts on the font and punctuation convention its readers expect.
 VERTICAL_DEFAULTS = {"zh-Hans": ("serif-sc", "cn", "zh-Hans"), "zh-Hant": ("serif-tc", "tw", "zh-Hant"),
-                     "en": ("serif-sc", "cn", "zh-Hans")}
+                     "en": ("serif-sc", "cn", "zh-Hans"), "ja": ("serif-sc", "cn", "zh-Hans")}
 VERTICAL_SIZES = (("34", "3:4"), ("11", "1:1"), ("916", "9:16"))
 VERTICAL_SCALES = (("1", "1080 px"), ("2", "2160 px"))
 

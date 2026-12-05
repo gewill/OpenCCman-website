@@ -190,7 +190,10 @@
     if (!main) return;
     const text = main.innerText || "";
     let n;
-    if (lang.startsWith("zh")) {
+    if (lang === "ja") {
+      n = Array.from(text.replace(/\s/g, "")).length;
+      n = Math.round(n / 10) * 10;
+    } else if (lang.startsWith("zh")) {
       n = (text.match(/[㐀-鿿豈-﫿]/g) || []).length;
       n = Math.round(n / 10) * 10;
     } else {
