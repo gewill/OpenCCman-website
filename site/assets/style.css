@@ -114,6 +114,10 @@
   --f-text: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
 }
 
+html:lang(ja) :is(.lede, .toc .s, .note p, .release-body li) span[lang|="zh"] {
+  font-family: var(--f-text);
+}
+
 :lang(zh-Hant-HK) {
   --f-text: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Noto Sans HK", system-ui, sans-serif;
 }
@@ -891,7 +895,7 @@ main { view-transition-name: sheet; display: block; padding-block-end: calc(var(
 
 .reading { display: grid; grid-template-columns: minmax(0, calc(var(--m) * 14)) calc(var(--m) * 8); column-gap: calc(var(--m) * 2); align-items: start; }
 .reading > .margin { position: sticky; inset-block-start: 24px; grid-column: 2; grid-row: 1; display: grid; row-gap: 16px; }
-.reading > .prose { grid-column: 1; grid-row: 1; }
+.reading > .prose { min-inline-size: 0; grid-column: 1; grid-row: 1; }
 
 .prose p, .prose h2, .prose ol, .prose ul, .prose .note { max-inline-size: 36em; }
 :lang(en) .prose p, :lang(en) .prose ol, :lang(en) .prose ul { max-inline-size: 34em; }
