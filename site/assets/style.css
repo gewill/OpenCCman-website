@@ -44,9 +44,12 @@
   --shadow: 27 36 51;
   --select: rgb(47 139 99 / 0.22);
 
-  --f-display: "OpenCCman Serif SC", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", serif;
-  --f-text: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  --f-hand: "OpenCCman Hand", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", serif;
+  --f-display-sc: "OpenCCman Serif SC", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", serif;
+  --f-display: var(--f-display-sc);
+  --f-text-sc: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --f-text: var(--f-text-sc);
+  --f-hand-sc: "OpenCCman Hand", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", serif;
+  --f-hand: var(--f-hand-sc);
   --f-latin: "OpenCCman Serif SC", Charter, "Iowan Old Style", Georgia, serif;
 
   --cols: 24;
@@ -95,6 +98,15 @@
   --shadow: 0 0 0;
   --select: rgb(92 191 143 / 0.28);
   color-scheme: dark;
+}
+
+:lang(zh-Hans) {
+  --f-display: var(--f-display-sc);
+  --f-text: var(--f-text-sc);
+}
+
+:lang(zh) {
+  --f-hand: var(--f-hand-sc);
 }
 
 :lang(zh-Hant) {
