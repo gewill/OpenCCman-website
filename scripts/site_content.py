@@ -334,7 +334,7 @@ CHANGELOG = {
             {
                 "id": "version-24",
                 "version": "2.4",
-                "status": "已在 App Store 上架",
+                "date": "已在 App Store 上架",
                 "note": "升级前选用「OpenCC 繁体＋台湾词组」的设置会迁移为「台湾正体＋台湾词组」（s2twp）。例如「裏」可能变成「裡」。",
                 "groups": [
                     [
@@ -493,7 +493,7 @@ CHANGELOG = {
             {
                 "id": "version-24",
                 "version": "2.4",
-                "status": "已在 App Store 上架",
+                "date": "已在 App Store 上架",
                 "note": "升級前選用「OpenCC 繁體＋臺灣詞組」的設定會移轉為「臺灣正體＋臺灣詞組」（s2twp）。例如「裏」可能變成「裡」。",
                 "groups": [
                     [
@@ -652,7 +652,7 @@ CHANGELOG = {
             {
                 "id": "version-24",
                 "version": "2.4",
-                "status": "Available on the App Store",
+                "date": "Available on the App Store",
                 "note": "An existing OpenCC Traditional + Taiwan idioms setting migrates to Taiwan Standard + Taiwan idioms (s2twp). Some character forms change, for example 裏 to 裡.",
                 "groups": [
                     [

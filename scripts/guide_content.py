@@ -50,7 +50,7 @@ LOCALES = {
             "需要跨 App 工作时，再设置 Mac 选中文字快捷键。",
             "了解提供转换能力的 OpenCC 原始项目，以及它和 App 的区别。",
         ],
-        "scope": "以下步骤对应iPhone、iPad、Mac 的 2.3 版。在 2.4 版中，可选中一段原文并打开「对比转换配置」，先查看不同地区用词，再决定整篇采用哪一种。",
+        "scope": "以下步骤对应 iPhone、iPad、Mac 的 2.3 版。在 2.4 版中，可选中一段原文并打开「对比转换配置」，先查看不同地区用词，再决定整篇采用哪一种。",
         "related": "继续阅读",
         "back": "所有指南",
         "cta_title": "开始转换",
@@ -78,7 +78,7 @@ LOCALES = {
             "需要跨 App 工作時，再設定 Mac 所選文字快捷鍵。",
             "認識提供轉換能力的 OpenCC 原始專案，以及它與 App 的差別。",
         ],
-        "scope": "以下步驟對應iPhone、iPad、Mac 的 2.3 版。在 2.4 版中，可選取一段原文並比較轉換設定，先看不同地區的用詞，再決定整篇採用哪一種。",
+        "scope": "以下步驟對應 iPhone、iPad、Mac 的 2.3 版。在 2.4 版中，可選取一段原文並比較轉換設定，先看不同地區的用詞，再決定整篇採用哪一種。",
         "related": "繼續閱讀",
         "back": "所有指南",
         "cta_title": "開始轉換",
@@ -290,7 +290,7 @@ ARTICLES = {
             "lede": "Open Chinese Convert (OpenCC) is the open-source project that supplies the conversion engine and dictionaries used by OpenCCman.",
             "scope": "This article introduces the upstream project. OpenCCman exposes a selected set of its capabilities; see the other guides for the app's actual controls and limits.",
             "body": """
-<section><h2>What does OpenCC provide?</h2><p>OpenCC provides conversion dictionaries, a reusable library, command-line tools and dictionary-building tools. Its configurable conversion chains distinguish Simplified and Traditional characters, character variants, and some regional word choices for Mainland China, Taiwan and Hong Kong. The conversion is dictionary-based and deterministic; it can run offline without a generative AI service.</p><p>OpenCC also documents limited Japanese character-form conversion. That upstream capability is separate from the presets described in this site's <a href="choose-preset.html">OpenCCman preset guide</a>.</p></section>
+<section><h2>What does OpenCC provide?</h2><p>OpenCC provides conversion dictionaries, a reusable library, command-line tools and dictionary-building tools. Its configurable conversion chains distinguish Simplified and Traditional characters, character variants, and some regional word choices for Mainland China, Taiwan and Hong Kong. The conversion is dictionary-based and deterministic; it can run offline without a generative AI service.</p><p>OpenCC also documents limited Japanese character-form conversion. OpenCCman 2.4 supports conversion between old and modern Japanese character forms. See the <a href="choose-preset.html">preset guide</a> for the four Chinese presets.</p></section>
 <section><h2>How does OpenCCman relate to it?</h2><p><a href="https://github.com/BYVoid/OpenCC">OpenCC</a> is the upstream open-source project. <a href="https://github.com/gewill/OpenCCman">OpenCCman</a> is a separate iPhone, iPad and Mac app that integrates the engine through a Swift package. The app adds an Apple-platform interface, presets, TXT import and export, and Mac selection shortcuts. It is not an official OpenCC app and does not expose every upstream configuration or command-line feature.</p><p>If you want to convert text in the app, start with the <a href="convert-chinese.html">first-conversion guide</a>. If you need to develop against OpenCC itself, use the upstream repository and documentation.</p></section>
 <section><h2>What are the limits, and where can I read more?</h2><p>OpenCC changes character forms and dictionary phrases. It does not translate between languages such as Mandarin and Cantonese, and its output is not a substitute for reviewing names, quotations or specialist terms. Which regional forms appear depends on the selected conversion configuration.</p><p>Read the upstream <a href="https://github.com/BYVoid/OpenCC#readme">README</a> for supported tools and configurations, its <a href="https://github.com/BYVoid/OpenCC/blob/master/DESIGN_PRINCIPLES.md">design principles</a> for conversion rules, and the <a href="https://github.com/BYVoid/OpenCC/blob/master/LICENSE">Apache 2.0 license</a> for the project's terms. OpenCCman has its own <a href="https://github.com/gewill/OpenCCman">source repository</a>.</p></section>
 """,
@@ -303,7 +303,7 @@ ARTICLES = {
             "lede": "OpenCC（Open Chinese Convert，开放中文转换）是提供 OpenCCman 所用转换引擎与词库的开源项目。",
             "scope": "本文介绍 OpenCC 原始项目。OpenCCman 只提供其中一部分能力；App 的实际操作和限制请以其他指南为准。",
             "body": """
-<section><h2>OpenCC 提供什么？</h2><p>OpenCC 提供转换词库、可复用的程序库、命令行工具和词库生成工具。它通过可配置的转换链区分简繁字形、异体字，以及中国大陆、台湾、香港的部分地区用词。转换由词典规则决定，可离线运行，不依赖生成式 AI 服务。</p><p>上游还记录了有限的日文字形转换能力；这不等于 OpenCCman 的<a href="choose-preset.html">预设</a>提供日文转换。</p></section>
+<section><h2>OpenCC 提供什么？</h2><p>OpenCC 提供转换词库、可复用的程序库、命令行工具和词库生成工具。它通过可配置的转换链区分简繁字形、异体字，以及中国大陆、台湾、香港的部分地区用词。转换由词典规则决定，可离线运行，不依赖生成式 AI 服务。</p><p>上游还记录了有限的日文字形转换能力。OpenCCman 2.4 支持日文新旧字形互转，四个中文预设见<a href="choose-preset.html">预设指南</a>。</p></section>
 <section><h2>它和 OpenCCman 是什么关系？</h2><p><a href="https://github.com/BYVoid/OpenCC">OpenCC</a> 是原始开源项目；<a href="https://github.com/gewill/OpenCCman">OpenCCman</a> 是通过 Swift 软件包接入引擎的独立 iPhone、iPad 和 Mac 应用。App 增加了 Apple 平台界面、转换预设、TXT 导入导出和 Mac 选中文字快捷键。OpenCCman 不是 OpenCC 官方 App，也没有开放上游的全部配置和命令行能力。</p><p>想在 App 中转换文字，可先看<a href="convert-chinese.html">入门指南</a>；要开发或使用 OpenCC 原始工具，请看上游仓库与文档。</p></section>
 <section><h2>转换的边界与官方资料</h2><p>OpenCC 处理字形和词典中的词组，不负责普通话与粤语等语言之间的翻译。人名、引文和专业术语仍值得人工校对；具体地区写法取决于所选转换配置。</p><p>从上游 <a href="https://github.com/BYVoid/OpenCC#readme">README</a> 查看工具与配置，阅读<a href="https://github.com/BYVoid/OpenCC/blob/master/DESIGN_PRINCIPLES.md">设计原则</a>了解转换规则，或查看该项目的 <a href="https://github.com/BYVoid/OpenCC/blob/master/LICENSE">Apache 2.0 许可协议</a>。OpenCCman 的源码在<a href="https://github.com/gewill/OpenCCman">独立仓库</a>。</p></section>
 """,
@@ -316,7 +316,7 @@ ARTICLES = {
             "lede": "OpenCC（Open Chinese Convert，開放中文轉換）是提供 OpenCCman 所用轉換引擎與詞庫的開源專案。",
             "scope": "本文介紹 OpenCC 原始專案。OpenCCman 只提供其中一部分能力；App 的實際操作與限制請以其他指南為準。",
             "body": """
-<section><h2>OpenCC 提供什麼？</h2><p>OpenCC 提供轉換詞庫、可重用的程式庫、命令列工具及詞庫生成工具。它透過可設定的轉換鏈區分簡繁字形、異體字，以及中國大陸、臺灣、香港的部分地區用詞。轉換由詞典規則決定，可離線執行，不依賴生成式 AI 服務。</p><p>上游也記錄了有限的日文字形轉換能力；這不表示 OpenCCman 的<a href="choose-preset.html">預設</a>提供日文轉換。</p></section>
+<section><h2>OpenCC 提供什麼？</h2><p>OpenCC 提供轉換詞庫、可重用的程式庫、命令列工具及詞庫生成工具。它透過可設定的轉換鏈區分簡繁字形、異體字，以及中國大陸、臺灣、香港的部分地區用詞。轉換由詞典規則決定，可離線執行，不依賴生成式 AI 服務。</p><p>上游也記錄了有限的日文字形轉換能力。OpenCCman 2.4 支援日文新舊字形互轉，四個中文預設請見<a href="choose-preset.html">預設指南</a>。</p></section>
 <section><h2>它與 OpenCCman 是什麼關係？</h2><p><a href="https://github.com/BYVoid/OpenCC">OpenCC</a> 是原始開源專案；<a href="https://github.com/gewill/OpenCCman">OpenCCman</a> 是透過 Swift 套件接入引擎的獨立 iPhone、iPad 和 Mac App。App 加入了 Apple 平台介面、轉換預設、TXT 匯入匯出及 Mac 所選文字快捷鍵。OpenCCman 不是 OpenCC 官方 App，也未提供上游的全部設定與命令列功能。</p><p>想在 App 中轉換文字，可先看<a href="convert-chinese.html">入門指南</a>；若要開發或使用 OpenCC 原始工具，請參考上游儲存庫及文件。</p></section>
 <section><h2>轉換的邊界與官方資料</h2><p>OpenCC 處理字形及詞典中的詞組，不負責國語與粵語等語言之間的翻譯。人名、引文及專業術語仍應人工校對；具體地區寫法取決於所選轉換設定。</p><p>從上游 <a href="https://github.com/BYVoid/OpenCC#readme">README</a> 查看工具與設定，閱讀<a href="https://github.com/BYVoid/OpenCC/blob/master/DESIGN_PRINCIPLES.md">設計原則</a>了解轉換規則，或查看該專案的 <a href="https://github.com/BYVoid/OpenCC/blob/master/LICENSE">Apache 2.0 授權條款</a>。OpenCCman 的原始碼在<a href="https://github.com/gewill/OpenCCman">獨立儲存庫</a>。</p></section>
 """,

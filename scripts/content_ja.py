@@ -63,7 +63,7 @@ ARTICLES = {
 ARTICLES["choose-preset"]["description"] = "字体と地域の用語の違いを、同じ中国語の原文から比べます。"
 
 CHANGELOG = dict(title="更新履歴", description="OpenCCmanの新機能と対応環境。", intro="各バージョンの変更点を紹介します。", releases=[
-    dict(id="version-24", version="2.4", status="App Storeで配信中", note="従来の「OpenCC繁体字＋台湾の用語」は「台湾正体字＋台湾の用語」（s2twp）に移行します。「<span lang=zh-Hant>裏</span>」が「<span lang=zh-Hant-TW>裡</span>」になるなど、一部の字形が変わります。", groups=[["新機能", [
+    dict(id="version-24", version="2.4", date="App Storeで配信中", note="従来の「OpenCC繁体字＋台湾の用語」は「台湾正体字＋台湾の用語」（s2twp）に移行します。「<span lang=zh-Hant>裏</span>」が「<span lang=zh-Hant-TW>裡</span>」になるなど、一部の字形が変わります。", groups=[["新機能", [
         "簡体字・OpenCC繁体字・台湾正体字・香港繁体字の変換元と変換先を指定できます。日本語の旧字体と新字体も相互に変換できます。",
         "16通りの変換設定を無料で比較できます。選択範囲または原稿全体を16 KiBまでプレビューしても、ホーム画面の変換回数は減りません。「変換」を押した場合は通常の回数制限が適用されます。",
         "PNG・JPEG・HEICの画像から中国語や英語の文字を読み取り、認識結果を確認してから原文欄へ送れます。",
