@@ -43,7 +43,11 @@ HOME = {
         ["原文と結果を読み比べる", "変換後に差分表示をオンにすると、変更箇所を順にたどれます。コピーや書き出しはプレーンテキストです。原文や設定を変更した場合はもう一度変換してください。"],
         ["TXTファイルをまとめて扱う", "編集できるUTF-8のTXTは10 MiBまで。Proではそれより大きいファイルもMacで1 GiB、iPhone・iPadで100 MiBまで直接変換できます。MacのProでは一度に最大100ファイルを処理できます。"]],
     "fig": dict(app_line="原文・結果", chips=["1ファイル", "UTF-8", "編集は10 MiBまで"], fig_caption="使用例：台湾正体字と台湾の用語", key="キー", layout_label="配置", local="端末内で変換", open="OpenCCmanで開く", other_app="ほかのアプリ", out="結果", replace="変換して置き換える", side="左右", src="原文", stacked="上下"),
-    "film_download": "動画をダウンロード", "film_lead": "プリセットの選択、結果の比較、TXTの操作を、バージョン2.0の英語画面で紹介します。", "film_load": "再生時に読み込み・約3 MB", "film_note": "操作紹介・25秒・音楽あり", "film_play": "紹介動画を再生", "film_title": "操作を動画で見る",
+    "film_title": "OpenCCman 2.4 の新機能",
+    "film_lead": "OpenCCman 2.4 の5つのアップデート：変換元と変換先を指定、台湾の語彙設定を更新、設定を比較してから変換、画像から文字を取り込む、必要なときだけ履歴を保存。iPhone・iPad・Macに対応。",
+    "film_note": "新機能紹介・45秒・音楽あり", "film_load": "再生時に読み込み・約24 MB",
+    "film_play": "新機能の動画を再生", "film_download": "動画をダウンロード",
+    "film_youtube": ("kOINqO56lLY", "YouTube で 4K 版を見る"),
     "guides_body": "変換先の選び方、TXTの容量制限、Macでの選択範囲の操作を解説します。", "guides_link": "使い方一覧へ", "guides_title": "目的別の使い方", "closing_title": "手元の文章で試す", "closing_break": "", "closing_body": "お使いのデバイスにOpenCCmanをダウンロードしてください。",
 }
 PROOF = dict(alt="一字ずつ変換した場合：{}", caption="OpenCC 1.4.2の実際の変換例", kinds=dict(char="字体", hkv="香港字形", keep="維持", phrase="熟語", twp="台湾の用語", twv="台湾字形"), legend="変換プリセット", live="{preset}：{out}。変更は{n}箇所です。", next="別の例文", notes="変更の内訳", out="結果", presets=dict(s2hk="香港繁体字", s2t="繁体字（OpenCC）", s2twp="台湾正体字＋台湾の用語", t2s="簡体字"), src="原文", summary="原文：{src}。結果：{out}。", to="から")

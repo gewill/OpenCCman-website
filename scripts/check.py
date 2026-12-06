@@ -63,8 +63,11 @@ for lang in ['en','zh-Hans','zh-Hant','ja']:
 for lang in ['en','zh-Hans','zh-Hant','ja']:
  text=Path(f'site/{lang}/index.html').read_text()
  film_lang = "en" if lang == "ja" else lang
- assert f'/assets/motion/openccman-2-{film_lang}.mp4' in text and 'autoplay' not in text,lang
- assert Path(f'site/assets/motion/openccman-2-{film_lang}.mp4').stat().st_size<25*1024*1024,lang
+ video = f'/assets/motion/openccman-2.4-{lang}'
+ assert f'src="{video}.mp4"' in text and f'poster="{video}.jpg"' in text,lang
+ assert 'preload="none"' in text and 'autoplay' not in text,lang
+ assert Path(f'site{video}.mp4').stat().st_size<25*1024*1024,lang
+ assert len(re.findall(r'href="https://youtu\.be/[\w-]{11}"',text))==1 and '<iframe' not in text,lang
  assert 'data-proof' in text and '/assets/specimens.js' in text,lang
  changelog=Path(f'site/{lang}/changelog.html').read_text()
  assert f'/assets/motion/openccman-2.2-{film_lang}.mp4' in changelog and 'autoplay' not in changelog,lang
