@@ -400,6 +400,31 @@ def toc(lang, annotated=False, exclude=None):
     return f'<ol class="toc{" toc-annotated" if annotated else ""}">{"".join(rows)}</ol>'
 
 
+def film_player(video, note_id, download, play, note, load, youtube=None):
+    markup = (
+        '<div class="film-plate" data-film>'
+        f'<video controls preload="none" playsinline width="1600" height="900" poster="{video}.jpg" aria-describedby="{note_id}">'
+        f'<source src="{video}.mp4" type="video/mp4"><a href="{video}.mp4">{download}</a></video>'
+        f'<button class="film-play" type="button" hidden aria-label="{play}"><span class="disc">{ring_svg(1, 2)}{PLAY}</span></button>'
+        '</div>'
+        f'<p class="film-caption meta" id="{note_id}"><span>{note}</span><span>{load}</span></p>'
+    )
+    if youtube:
+        youtube_id, youtube_label = youtube
+        markup += (
+            f'<p class="more"><a class="slip-link" href="https://youtu.be/{esc(youtube_id)}"><span>{esc(youtube_label)}</span>{LINK_ARROW}</a></p>'
+        )
+    return markup
+
+
+def version24_film(lang, note_id):
+    h = HOME[lang]
+    return film_player(
+        f"/assets/motion/openccman-2.4-{lang}", note_id,
+        h["film_download"], h["film_play"], h["film_note"], h["film_load"], h["film_youtube"],
+    )
+
+
 def home(lang):
     h = HOME[lang]
     display("".join(h["h1"]), lang)
@@ -412,8 +437,6 @@ def home(lang):
     for (title, text), fig in zip(h["features"], feature_figs(lang)):
         display(title, lang)
         features += f'<article class="feature"><div><h3>{title}</h3><p>{text}</p></div>{fig}</article>'
-    video = f"/assets/motion/openccman-2.4-{lang}"
-    youtube_id, youtube_label = h["film_youtube"]
     features_title = heading("h2", h["features_title"], lang, attrs=' id="features-title"')
     film_title = heading("h2", h["film_title"], lang, attrs=' id="film-title"')
     guides_title = heading("h2", h["guides_title"], lang, attrs=' id="guides-title"')
@@ -430,13 +453,7 @@ def home(lang):
         '<section class="wrap section" aria-labelledby="film-title">'
         f'{film_title}'
         f'<p class="body-copy">{h["film_lead"]}</p>'
-        '<div class="film-plate" data-film>'
-        f'<video controls preload="none" playsinline width="1600" height="900" poster="{video}.jpg" aria-describedby="film-note">'
-        f'<source src="{video}.mp4" type="video/mp4"><a href="{video}.mp4">{h["film_download"]}</a></video>'
-        f'<button class="film-play" type="button" hidden aria-label="{h["film_play"]}"><span class="disc">{ring_svg(1, 2)}{PLAY}</span></button>'
-        '</div>'
-        f'<p class="film-caption meta" id="film-note"><span>{h["film_note"]}</span><span>{h["film_load"]}</span></p>'
-        f'<p class="more"><a class="slip-link" href="https://youtu.be/{esc(youtube_id)}"><span>{esc(youtube_label)}</span>{LINK_ARROW}</a></p>'
+        f'{version24_film(lang, "film-note")}'
         '</section>'
         '<section class="wrap section" aria-labelledby="guides-title">'
         f'{guides_title}'
@@ -556,16 +573,15 @@ def changelog(lang):
             display(label, lang)
             groups += f'<div><h3>{label}</h3><ul class="ticks">{"".join(f"<li>{i}</li>" for i in items)}</ul></div>'
         release_note = note(lang, release["note"]) if "note" in release else ""
-        if "film" in release:
-            f, h = release["film"], HOME[lang]
-            video, note_id = f"/assets/motion/{f['src']}", f'{release["id"]}-film-note'
-            release_note += (
-                '<div class="film-plate" data-film>'
-                f'<video controls preload="none" playsinline width="1600" height="900" poster="{video}.jpg" aria-describedby="{note_id}">'
-                f'<source src="{video}.mp4" type="video/mp4"><a href="{video}.mp4">{h["film_download"]}</a></video>'
-                f'<button class="film-play" type="button" hidden aria-label="{f["play"]}"><span class="disc">{ring_svg(1, 2)}{PLAY}</span></button>'
-                '</div>'
-                f'<p class="film-caption meta" id="{note_id}"><span>{f["note"]}</span><span>{f["load"]}</span></p>')
+        note_id = f'{release["id"]}-film-note'
+        if release.get("use_version24_film"):
+            release_note += version24_film(lang, note_id)
+        elif "film" in release:
+            film = release["film"]
+            release_note += film_player(
+                f"/assets/motion/{film['src']}", note_id, HOME[lang]["film_download"],
+                film["play"], film["note"], film["load"],
+            )
         entries.append(
             f'<section class="release" aria-labelledby="{release["id"]}"><div class="release-no">'
             f'<h2 class="ms ms-l digits" id="{release["id"]}" aria-label="{release["version"]}">{digits}</h2>{badge}</div>'
