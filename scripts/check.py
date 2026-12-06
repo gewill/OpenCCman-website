@@ -70,6 +70,11 @@ for lang in ['en','zh-Hans','zh-Hant','ja']:
  assert len(re.findall(r'href="https://youtu\.be/[\w-]{11}"',text))==1 and '<iframe' not in text,lang
  assert 'data-proof' in text and '/assets/specimens.js' in text,lang
  changelog=Path(f'site/{lang}/changelog.html').read_text()
+ release24=changelog.split('aria-labelledby="version-24"',1)[1].split('</section>',1)[0]
+ assert f'src="{video}.mp4"' in release24 and f'poster="{video}.jpg"' in release24,lang
+ assert 'preload="none"' in release24 and '<iframe' not in release24,lang
+ assert 'aria-describedby="version-24-film-note"' in release24 and 'id="version-24-film-note"' in release24,lang
+ assert re.findall(r'href="https://youtu\.be/[\w-]{11}"',release24)==re.findall(r'href="https://youtu\.be/[\w-]{11}"',text),lang
  assert f'/assets/motion/openccman-2.2-{film_lang}.mp4' in changelog and 'autoplay' not in changelog,lang
  assert Path(f'site/assets/motion/openccman-2.2-{film_lang}.mp4').stat().st_size<25*1024*1024,lang
  assert '2.0' in changelog and '2.1' in changelog and 'https://github.com/gewill/OpenCCman/blob/' in changelog,lang
