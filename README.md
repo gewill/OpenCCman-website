@@ -50,15 +50,11 @@ Cloudflare → Workers & Pages → **openccman-website（Pages）** → Custom d
 
 已验证三语主页、更新记录、隐私及支持页；页面 canonical/alternate 已使用正式域名。博客旧隐私地址保留；App Store Connect 和应用内链接需要单独更新，不随部署自动修改。
 
-## 2.0 产品视频与上线文案
+## 2.4 首页视频
 
-三语首页的功能介绍之后有 25 秒产品视频：`site/assets/motion/openccman-2-<lang>.mp4`（1080p30 H.264 + AAC，每个约 3 MB）和同名 `.jpg` 封面。视频不自动播放；访客点击后才加载，Cloudflare Pages 单文件上限 25 MiB，`scripts/check.py` 会检查。
+四语首页各自播放 45 秒的 2.4 更新介绍。视频位于 `site/assets/motion/openccman-2.4-<lang>.mp4`，规格为 1440p60 H.264 + AAC，配同名 JPG 封面。访客点击播放后加载，下载入口仍可用。Cloudflare Pages 单文件上限 25 MiB，由 `scripts/check.py` 检查。
 
-视频由私有仓库 [gewill/OpenCCman-motion](https://github.com/gewill/OpenCCman-motion) 的 `mux.sh` 生成，界面文字取自 App 的本地化字符串，转换示例用 OpenCC 1.4.2 实际转换过。
-
-三语公开版首页突出 Mac 全局快捷键、原文与结果布局、单文件 TXT 工作流。2.0 已公开发布，正式站点已部署并读回三语首页、视频、下载入口、隐私及支持链接。更新记录列出公开版 2.0；2.1 更新记录按 2026-10-01 发布内容更新，注明 Mac Pro 1 GiB、移动端 10 MiB 和 Shortcuts 系统要求。2.2 更新记录按 2026-11-01 发布内容更新，注明 iPhone/iPad Pro 100 MiB 文件转换只在应用打开时进行，编辑区导入和拖放仍为 10 MiB。首页与 TXT 指南按 2.2 写明编辑区 10 MiB、Pro 直接转换 Mac 1 GiB／iPhone 与 iPad 100 MiB；首页产品视频仍为 2.0 版界面。
-
-本轮桌面 1440×900 与手机 390×844 的简体中文前后截图在 `docs/screenshots/release-2.0/`；对应来源均为本仓库 `main` 的同一页面，本地使用 Python 静态服务器及 Playwright 录制。截图证明网页布局和文案，不证明 App Store 上架或云端部署。
+视频下方的 YouTube 链接指向对应语言的横屏 4K60 版。旧 2.0 视频素材保留，更新记录中的 2.2 视频继续由原条目引用。
 
 ## 验证范围
 

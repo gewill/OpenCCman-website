@@ -412,8 +412,8 @@ def home(lang):
     for (title, text), fig in zip(h["features"], feature_figs(lang)):
         display(title, lang)
         features += f'<article class="feature"><div><h3>{title}</h3><p>{text}</p></div>{fig}</article>'
-    film_lang = "en" if lang == "ja" else lang
-    video = f"/assets/motion/openccman-2-{film_lang}"
+    video = f"/assets/motion/openccman-2.4-{lang}"
+    youtube_id, youtube_label = h["film_youtube"]
     features_title = heading("h2", h["features_title"], lang, attrs=' id="features-title"')
     film_title = heading("h2", h["film_title"], lang, attrs=' id="film-title"')
     guides_title = heading("h2", h["guides_title"], lang, attrs=' id="guides-title"')
@@ -436,6 +436,7 @@ def home(lang):
         f'<button class="film-play" type="button" hidden aria-label="{h["film_play"]}"><span class="disc">{ring_svg(1, 2)}{PLAY}</span></button>'
         '</div>'
         f'<p class="film-caption meta" id="film-note"><span>{h["film_note"]}</span><span>{h["film_load"]}</span></p>'
+        f'<p class="more"><a class="slip-link" href="https://youtu.be/{esc(youtube_id)}"><span>{esc(youtube_label)}</span>{LINK_ARROW}</a></p>'
         '</section>'
         '<section class="wrap section" aria-labelledby="guides-title">'
         f'{guides_title}'
